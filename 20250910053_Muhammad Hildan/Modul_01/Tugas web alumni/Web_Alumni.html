@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Direktori Profil Alumni</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 30px auto;
+      padding: 0 16px;
+      background-color: #f5f7fa;
+    }
+
+    h1 {
+      margin-bottom: 16px;
+    }
+
+    #searchInput {
+      width: 100%;
+      padding: 10px 14px;
+      font-size: 15px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      box-sizing: border-box;
+    }
+
+    .alumni-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    .alumni-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .alumni-card h3 {
+      margin: 0 0 6px;
+      font-size: 17px;
+    }
+
+    .alumni-card p {
+      margin: 4px 0;
+      font-size: 14px;
+      color: #475569;
+    }
+
+    #emptyMsg {
+      display: none;
+      color: #64748b;
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Profil Alumni</h1>
+
+  <!-- Ketentuan 2: Kolom pencarian nama atau jurusan -->
+  <input type="text" id="searchInput" placeholder="Cari berdasarkan nama atau jurusan...">
+
+  <div class="alumni-list" id="alumniList">
+    <div class="alumni-card">
+      <h3>Rina Wulandari</h3>
+      <p>Jurusan: Sistem Informasi</p>
+      <p>Angkatan: 2021</p>
+    </div>
+    <div class="alumni-card">
+      <h3>Dimas Pratama</h3>
+      <p>Jurusan: Teknik Informatika</p>
+      <p>Angkatan: 2020</p>
+    </div>
+    <div class="alumni-card">
+      <h3>Siti Rahmawati</h3>
+      <p>Jurusan: Manajemen</p>
+      <p>Angkatan: 2022</p>
+    </div>
+  </div>
+
+  <p id="emptyMsg">Data alumni tidak ditemukan.</p>
+
+  <script>
+    const cards = document.querySelectorAll(".alumni-card");
+    const searchInput = document.getElementById("searchInput");
+    const emptyMsg = document.getElementById("emptyMsg");
+
+    // Ketentuan 1: Interaktivitas efek hover menggunakan JavaScript event listener
+    cards.forEach((card) => {
+      card.addEventListener("mouseenter", () => {
+        card.style.transform = "translateY(-4px)";
+        card.style.boxShadow = "0 8px 18px rgba(0, 0, 0, 0.12)";
+        card.style.borderColor = "#3b82f6";
+      });
+
+      card.addEventListener("mouseleave", () => {
+        card.style.transform = "translateY(0)";
+        card.style.boxShadow = "none";
+        card.style.borderColor = "#e2e8f0";
+      });
+    });
+
+    // Ketentuan 2: Filter alumni berdasarkan nama atau jurusan
+    searchInput.addEventListener("input", () => {
+      const keyword = searchInput.value.toLowerCase().trim();
+      let visibleCount = 0;
+
+      cards.forEach((card) => {
+        const text = card.textContent.toLowerCase();
+        if (text.includes(keyword)) {
+          card.style.display = "block";
+          visibleCount++;
+        } else {
+          card.style.display = "none";
+        }
+      });
+
+      emptyMsg.style.display = visibleCount === 0 ? "block" : "none";
+    });
+  </script>
+</body>
+</html>
